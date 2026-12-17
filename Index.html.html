@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mio Dolce Cavaliere Luna ♡</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, serif;
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #243958, #101a30 65%, #090f1d);
+      color: #f8edda;
+      overflow-x: hidden;
+    }
+
+    .screen {
+      display: none;
+      position: relative;
+      z-index: 1;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 25px 15px;
+      text-align: center;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    .password-screen {
+      flex-direction: column;
+    }
+
+    .moon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      color: #f4dba5;
+      text-shadow: 0 0 25px #e9d19c;
+    }
+    
+      /* ESTRELLAS FLOTANTES */
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      bottom: -20px;
+      color: #f4dba5;
+      opacity: 0;
+      animation: floatStar linear infinite;
+      text-shadow: 0 0 10px #f4dba5;
+    }
+
+    @keyframes floatStar {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: 0.8;
+      }
+
+      85% {
+        opacity: 0.7;
+      }
+
+      100% {
+        transform: translateY(-110vh) rotate(180deg);
+        opacity: 0;
+      }
+    }
+
+    h2 {
+      font-weight: normal;
+      letter-spacing: 1px;
+      color: #f5dfb5;
+    }
+
+    .subtitle {
+      color: #c4c9d5;
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .input-display {
+      font-size: 25px;
+      margin: 25px 0 10px;
+      letter-spacing: 12px;
+      color: #f4dba5;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 65px);
+      gap: 12px;
+      margin-top: 15px;
+      justify-content: center;
+    }
+
+    .key {
+      background: rgba(240, 220, 185, 0.12);
+      color: #f8edda;
+      border: 1px solid rgba(240, 220, 185, 0.35);
+      border-radius: 50%;
+      font-size: 19px;
+      width: 65px;
+      height: 65px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .key:active {
+      background: #b99b68;
+      transform: scale(0.94);
+    }
+
+    .hint {
+      color: #aeb8c8;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+
+    .notepad {
+      background: #f9f1e4;
+      color: #354157;
+      border: 1px solid #d9c49d;
+      padding: 30px 25px;
+      border-radius: 5px;
+      width: 100%;
+      max-width: 520px;
+      text-align: left;
+      line-height: 1.85;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.35);
+      animation: appear 1s ease;
+    }
+
+    .notepad h3 {
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #9b8057;
+      font-weight: normal;
+      margin-bottom: 25px;
+    }
+
+    .notepad h4 {
+      text-align: center;
+      font-size: 23px;
+      font-weight: normal;
+      color: #273a59;
+      margin-bottom: 25px;
+    }
+
+    .notepad p {
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .signature {
+      text-align: center;
+      margin-top: 30px;
+      color: #9b8057;
+      font-style: italic;
+      font-size: 17px;
+    }
+
+    .ornament {
+      text-align: center;
+      color: #b49a6b;
+      font-size: 20px;
+      margin: 20px 0;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 400px) {
+      .notepad {
+        padding: 25px 19px;
+      }
+
+      .notepad p {
+        font-size: 14px;
+      }
+    }
+
+    /* ===== HABITACIÓN DE NUESTRO PEQUEÑO UNIVERSO ===== */
+
+.universe-screen {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 18px;
+  min-height: 100vh;
+  padding: 45px 20px 35px;
+  overflow: hidden;
+  position: relative;
+ background:
+  linear-gradient(
+    rgba(15, 10, 30, 0.25),
+    rgba(15, 10, 30, 0.45)
+  ),
+  url("room.jpeg") center center / cover no-repeat;
+  color: #f5e8d5;
+  font-family: Georgia, serif;
+}
+
+.universe-screen::before {
+  content: "✦     ✧        ⋆       ✦       ⋆       ✧";
+  position: absolute;
+  top: 25px;
+  left: 0;
+  width: 100%;
+  color: #e8c987;
+  font-size: 23px;
+  letter-spacing: 15px;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.universe-title {
+  color: #f2d9a1;
+  font-size: 30px;
+  text-shadow: 0 0 12px #a58bd0;
+  margin: 10px 0 0;
+}
+
+.universe-subtitle {
+  max-width: 520px;
+  line-height: 1.7;
+  color: #e6d8ee;
+}
+
+.prince-message {
+  max-width: 560px;
+  padding: 16px 22px;
+  border: 2px solid #b99a62;
+  border-radius: 8px;
+  background: rgba(20, 15, 38, 0.88);
+  color: #f5e8d5;
+  line-height: 1.7;
+  box-shadow: 0 0 18px rgba(190, 153, 221, 0.15);
+}
+
+.gift-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 22px;
+  width: 100%;
+  max-width: 850px;
+  margin: 15px auto;
+}
+
+.gift-box {
+  width: 210px;
+  min-height: 175px;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  border: 2px solid #c4a36c;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #393052, #211a36);
+  color: #f5e5c8;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  box-shadow: 0 7px 0 #110e20, 0 0 18px rgba(196, 163, 108, 0.12);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.gift-box:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 0 #110e20, 0 0 25px rgba(220, 183, 119, 0.3);
+}
+
+.gift-icon {
+  font-size: 48px;
+  filter: drop-shadow(0 0 8px #c7a5ec);
+}
+
+.gift-name {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.gift-footer {
+  color: #e7cda7;
+  font-style: italic;
+  margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+  .universe-screen {
+    padding: 40px 14px 25px;
+  }
+
+  .universe-title {
+    font-size: 25px;
+  }
+
+  .gift-container {
+    gap: 14px;
+  }
+
+  .gift-box {
+    width: min(100%, 260px);
+    min-height: 125px;
+  }
+
+  .gift-icon {
+    font-size: 38px;
+  }
+}
+
+/* ===== AVATAR DEL PRÍNCIPE ===== */
+
+.prince-avatar {
+  position: absolute;
+  left: 16%;
+  bottom: 0;
+  height: 95vh;
+  max-height: 900px;
+  width: auto;
+  object-fit: contain;
+  z-index: 3;
+  image-rendering: pixelated;
+  transform: scale(1.08);
+  transform-origin: bottom center;
+  filter: drop-shadow(0 0 18px rgba(190, 158, 255, 0.35));
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .prince-avatar {
+    height: 58vh;
+    max-height: 480px;
+    left: 2%;
+    bottom: 105px;
+    transform: scale(1.05);
+  }
+}
+
+/* ===== DISTRIBUCIÓN DE LOS REGALOS ===== */
+
+.gift-container {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 68%;
+  max-width: 950px;
+  margin: 15px 2% 15px auto;
+}
+
+.gift-box {
+  width: 30%;
+  min-width: 170px;
+  min-height: 190px;
+  padding: 20px 12px;
+}
+
+/* Adaptación para teléfonos */
+
+@media (max-width: 600px) {
+  .gift-container {
+    width: 100%;
+    margin: 15px auto;
+    gap: 12px;
+  }
+
+  .gift-box {
+    width: 85%;
+    min-width: 0;
+    min-height: 125px;
+  }
+}
+
+/* ===== ESCENA DE NOVELA VISUAL ===== */
+
+.universe-screen {
+  display: none;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  height: 100vh;
+  padding: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(12, 8, 25, 0.12), rgba(12, 8, 25, 0.25)),
+    url("room.jpeg") center center / cover no-repeat;
+}
+
+.universe-screen.active {
+  display: block;
+}
+
+.universe-screen::before {
+  content: none;
+}
+
+/* PRÍNCIPE */
+
+.prince-avatar {
+  position: absolute;
+  left: 5%;
+  bottom: 0;
+  height: 100vh;
+  max-height: 1000;
+  width: auto;
+  z-index: 2;
+  object-fit: contain;
+  object-position: bottom;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 12px rgba(190, 158, 255, 0.3));
+  pointer-events: none;
+}
+
+/* DIÁLOGO */
+
+.dialogue-panel {
+  position: absolute;
+  top: 10%;
+  right: 4%;
+  width: 57%;
+  min-height: 230px;
+  padding: 48px 35px 25px;
+  z-index: 4;
+  background: rgba(20, 13, 39, 0.94);
+  border: 3px solid #c9a56d;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(190, 145, 255, 0.25);
+  color: #f7e9d1;
+}
+
+.dialogue-name {
+  position: absolute;
+  top: -22px;
+  left: 28px;
+  padding: 8px 28px;
+  background: #302044;
+  border: 2px solid #d5b578;
+  border-radius: 8px;
+  color: #f5d79e;
+  font-size: 21px;
+}
+
+.dialogue-panel p {
+  font-size: 24px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.continue-button {
+  display: block;
+  margin: 18px 0 0 auto;
+  padding: 12px 25px;
+  background: #39264f;
+  color: #f5dfb9;
+  border: 2px solid #d1ad75;
+  border-radius: 7px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* REGALOS */
+
+.gift-container {
+  position: absolute;
+  right: 4%;
+  bottom: 7%;
+  width: 57%;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 14px;
+  margin: 0;
+  z-index: 5;
+}
+
+.gift-box {
+  flex: 1;
+  min-width: 0;
+  min-height: 155px;
+  padding: 15px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: rgba(39, 28, 61, 0.95);
+  color: #f5e5c8;
+  border: 2px solid #d0ad77;
+  border-radius: 9px;
+  box-shadow: 0 5px 0 #140e24;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.gift-box:hover {
+  transform: translateY(-7px);
+}
+
+.gift-icon {
+  font-size: 42px;
+}
+
+.gift-name {
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 600px) {
+
+  .prince-avatar {
+    height: 42vh;
+    left: -4%;
+  }
+
+  .dialogue-panel {
+    top: 5%;
+    right: 3%;
+    width: 67%;
+    min-height: 150px;
+    padding: 30px 14px 12px;
+  }
+
+  .dialogue-name {
+    font-size: 15px;
+    top: -16px;
+  }
+
+  .dialogue-panel p {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .continue-button {
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+
+  .gift-container {
+    width: 68%;
+    right: 2%;
+    bottom: 4%;
+    gap: 6px;
+  }
+
+  .gift-box {
+    min-height: 105px;
+    padding: 8px 4px;
+  }
+
+  .gift-icon {
+    font-size: 27px;
+  }
+
+  .gift-name {
+    font-size: 11px;
+  }
+}
+
+/* ===== INTERIOR DE LOS REGALOS ===== */
+
+.gift-detail-screen {
+  min-height: 100vh;
+  width: 100%;
+  padding: 35px 18px;
+  background:
+    linear-gradient(rgba(12, 8, 25, 0.55), rgba(12, 8, 25, 0.7)),
+    url("room.jpeg") center / cover no-repeat;
+}
+
+.gift-content {
+  width: 100%;
+  max-width: 650px;
+  padding: 35px;
+  background: rgba(22, 15, 42, 0.94);
+  border: 2px solid #c9a56d;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(190, 145, 255, 0.25);
+  line-height: 1.8;
+}
+
+.gift-content h2 {
+  color: #f2d9a1;
+  font-size: 28px;
+}
+
+.gift-content p {
+  color: #f5e8d5;
+  font-size: 17px;
+}
+
+.gift-image {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin: 25px auto;
+  border-radius: 8px;
+  border: 1px solid #c9a56d;
+}
+
+.gift-content audio {
+  width: 100%;
+  margin: 25px 0 10px;
+}
+
+.song-dedication {
+  font-style: italic;
+  color: #e9c98e !important;
+}
+
+.secret-message {
+  margin: 25px 0;
+  padding: 25px;
+  background: rgba(201, 165, 109, 0.1);
+  border: 1px solid #c9a56d;
+  border-radius: 8px;
+  color: #f5e8d5;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+@media (max-width: 600px) {
+  .gift-content {
+    padding: 24px 17px;
+  }
+
+  .gift-content h2 {
+    font-size: 23px;
+  }
+}
+
+/* ===== PANTALLAS DE LOS REGALOS ===== */
+
+.gift-detail-screen {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 35px 18px;
+  background:
+    linear-gradient(rgba(12, 8, 25, 0.65), rgba(12, 8, 25, 0.85)),
+    url("habitacion.png") center center / cover no-repeat;
+}
+
+.gift-content {
+  width: 100%;
+  max-width: 650px;
+  padding: 35px 28px;
+  background: rgba(25, 17, 43, 0.94);
+  border: 2px solid #c9a56d;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(190, 145, 255, 0.2);
+  color: #f7e9d1;
+  line-height: 1.8;
+  animation: appear 0.7s ease;
+}
+
+.gift-content h2 {
+  color: #f2d9a1;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.gift-content p {
+  font-size: 16px;
+  margin: 16px 0;
+}
+
+.gift-image {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin: 25px auto;
+  border: 2px solid #c9a56d;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(190, 145, 255, 0.2);
+}
+
+.gift-content audio {
+  display: block;
+  width: 100%;
+  margin: 25px auto;
+}
+
+.song-dedication {
+  color: #f2d9a1;
+  font-style: italic;
+  font-size: 19px !important;
+}
+
+.secret-message {
+  margin: 25px 0;
+  padding: 22px;
+  border: 1px solid #c9a56d;
+  border-radius: 8px;
+  background: rgba(80, 54, 103, 0.3);
+  font-style: italic;
+  line-height: 1.9;
+}
+
+@media (max-width: 600px) {
+  .gift-content {
+    padding: 25px 18px;
+  }
+
+  .gift-content h2 {
+    font-size: 23px;
+  }
+
+  .gift-content p {
+    font-size: 14px;
+  }
+}
+
+/* ===== REGALO 3: CARTA ANTIGUA ===== */
+
+.secret-letter-screen {
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(30, 18, 24, 0.35),
+      rgba(8, 6, 15, 0.88)
+    );
+  padding: 35px 16px;
+}
+
+.letter-book {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  margin: auto;
+  padding: 18px;
+}
+
+.letter-page {
+  position: relative;
+  display: none;
+  overflow: hidden;
+  width: 100%;
+  min-height: 570px;
+  padding: 48px 42px 35px;
+  color: #493323;
+  text-align: left;
+
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(105, 62, 31, 0.22), transparent 23%),
+    radial-gradient(ellipse at 92% 18%, rgba(126, 77, 39, 0.16), transparent 22%),
+    radial-gradient(ellipse at 12% 92%, rgba(117, 68, 35, 0.18), transparent 25%),
+    radial-gradient(ellipse at 88% 88%, rgba(105, 62, 31, 0.20), transparent 23%),
+    linear-gradient(135deg, #f3e4c5, #e8d3ac 52%, #ddc092);
+
+  border: 1px solid #9b7047;
+
+  box-shadow:
+    0 0 0 4px rgba(104, 66, 39, 0.18),
+    0 0 0 7px rgba(211, 177, 124, 0.12),
+    0 12px 35px rgba(0, 0, 0, 0.45);
+
+  animation: letterAppear 0.7s ease;
+}
+
+.letter-page.active {
+  display: block;
+}
+
+.letter-page::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(119, 78, 43, 0.35);
+  pointer-events: none;
+}
+
+/* Pequeñas manchas de tinta */
+
+.letter-page .ink-stain {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(83, 48, 29, 0.16) 0%,
+    rgba(83, 48, 29, 0.08) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.letter-page .ink-stain.one {
+  top: 75px;
+  right: 35px;
+}
+
+.letter-page .ink-stain.two {
+  bottom: 90px;
+  left: 25px;
+  width: 35px;
+  height: 35px;
+}
+
+.letter-page::after {
+  content: "☾";
+  position: absolute;
+  right: 28px;
+  bottom: 15px;
+  color: rgba(111, 67, 43, 0.28);
+  font-size: 35px;
+  pointer-events: none;
+}
+
+.letter-ornament {
+  text-align: center;
+  color: #8a6040;
+  font-size: 22px;
+  letter-spacing: 8px;
+  margin-bottom: 22px;
+}
+
+.letter-page h2 {
+  margin: 0 0 25px;
+  color: #71472f;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: normal;
+  font-style: italic;
+}
+
+.letter-page p {
+  position: relative;
+  z-index: 1;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1.9;
+  margin: 0 0 17px;
+}
+
+.letter-page .letter-greeting {
+  font-style: italic;
+  color: #70462f;
+  margin-bottom: 22px;
+}
+
+.letter-page .letter-signature {
+  margin-top: 32px;
+  text-align: right;
+  font-family: cursive;
+  font-size: 25px;
+  color: #75412f;
+}
+
+.letter-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.letter-navigation button {
+  padding: 11px 17px;
+  border: 1px solid #b58a59;
+  border-radius: 3px;
+  background: #ead6b4;
+  color: #553923;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.letter-navigation button:hover {
+  background: #f5e7cc;
+  transform: translateY(-2px);
+}
+
+.letter-page-number {
+  color: #e5d0aa;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.letter-seal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 65px;
+  height: 65px;
+  margin: 28px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #a94e4d, #67252c 70%);
+  color: #f0d8ad;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  box-shadow:
+    0 3px 7px rgba(50, 20, 15, 0.35),
+    inset 0 0 0 2px rgba(231, 190, 139, 0.35);
+}
+
+@keyframes letterAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 500px) {
+  .letter-book {
+    padding: 9px;
+  }
+
+  .letter-page {
+    min-height: 560px;
+    padding: 38px 25px 30px;
+  }
+
+  .letter-page h2 {
+    font-size: 22px;
+  }
+
+  .letter-page p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .letter-navigation button {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}
+
+/* ===== JARDÍN SECRETO: ESCENA FINAL ===== */
+
+.secret-garden {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background:
+    url("jardin.jpeg") center center / cover no-repeat;
+
+  justify-content: center;
+  align-items: flex-end;
+  padding: 20px;
+}
+
+.secret-garden.active {
+  display: flex;
+  animation: gardenAppear 1.2s ease;
+}
+
+.garden-dialogue {
+  position: relative;
+  width: 100%;
+  max-width: 1050px;
+  min-height: 145px;
+  margin-bottom: 12px;
+  padding: 25px 55px 28px;
+
+  color: #f1dfed;
+  font-family: Georgia, serif;
+
+  background: rgba(30, 15, 43, 0.91);
+  border: 2px solid #c69a64;
+  border-radius: 8px;
+
+  box-shadow:
+    0 0 0 4px rgba(91, 54, 105, 0.55),
+    0 8px 30px rgba(0, 0, 0, 0.55);
+}
+
+.garden-speaker {
+  color: #edc982;
+  font-size: 17px;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.garden-dialogue p {
+  min-height: 45px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.garden-dialogue button {
+  padding: 10px 20px;
+  margin-top: 12px;
+
+  color: #f6e5c7;
+  background: #493052;
+  border: 1px solid #c69a64;
+  border-radius: 5px;
+
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.garden-dialogue button:hover {
+  background: #68466e;
+  transform: translateY(-2px);
+}
+
+#gardenNext {
+  position: absolute;
+  right: 25px;
+  bottom: 22px;
+  border: none;
+  background: transparent;
+  color: #f3d28d;
+  font-size: 24px;
+}
+
+#gardenFinalActions {
+  text-align: center;
+}
+
+#gardenHeart {
+  margin-top: 15px;
+  text-align: center;
+  color: #f5a9d2;
+  font-size: 65px;
+  animation: heartAppear 0.8s ease;
+  text-shadow: 0 0 18px #e78ac1;
+}
+
+@keyframes gardenAppear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heartAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  70% {
+    transform: scale(1.25);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .secret-garden {
+    padding: 10px;
+    background-position: center center;
+  }
+
+  .garden-dialogue {
+    padding: 20px 25px 25px;
+    min-height: 155px;
+    margin-bottom: 8px;
+  }
+
+  .garden-dialogue p {
+    font-size: 15px;
+    line-height: 1.6;
+    padding-right: 12px;
+  }
+
+  .garden-speaker {
+    font-size: 15px;
+  }
+
+  #gardenNext {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+/* ===== AVISO DE LA ÚLTIMA SORPRESA ===== */
+
+.final-prompt {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+
+  background: rgba(8, 5, 18, 0.88);
+  backdrop-filter: blur(5px);
+}
+
+.final-prompt.active {
+  display: flex;
+  animation: gardenAppear 0.8s ease;
+}
+
+.final-prompt-box {
+  width: 100%;
+  max-width: 430px;
+  padding: 35px 28px;
+
+  text-align: center;
+  color: #f0dfd1;
+  font-family: Georgia, serif;
+
+  background: linear-gradient(145deg, #30203e, #171326);
+  border: 2px solid #c69a64;
+  border-radius: 8px;
+
+  box-shadow: 0 0 30px rgba(174, 125, 194, 0.25);
+}
+
+.final-moon {
+  color: #edce91;
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.final-prompt-box h2 {
+  color: #f0d39e;
+  font-size: 26px;
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+.final-prompt-box p {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.final-prompt-box button {
+  margin-top: 20px;
+  padding: 13px 20px;
+
+  color: #f8e8d0;
+  background: #68466e;
+  border: 1px solid #c69a64;
+  border-radius: 5px;
+
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.final-prompt-box button:hover {
+  background: #805887;
+}
+
+  </style>
+ 
+  
+</head>
+
+<body>
+
+    <div class="stars" id="stars"></div>
+<audio id="birthdayMusic">
+  <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+
+  <!-- PANTALLA DE CONTRASEÑA -->
+
+  <div id="passwordScreen" class="screen password-screen active">
+
+    <div class="moon">☾</div>
+
+    <h2>Una pequeña sorpresa para usted.</h2>
+
+    <p class="subtitle">
+      Hay algo que quisiera decirle en este día tan especial.
+      Pero antes, deberá descubrir la pequeña llave.
+    </p>
+
+    <div class="input-display" id="inputDisplay">••••</div>
+
+    <div class="keypad">
+      <button class="key" onclick="enterDigit('1')">1</button>
+      <button class="key" onclick="enterDigit('2')">2</button>
+      <button class="key" onclick="enterDigit('3')">3</button>
+      <button class="key" onclick="enterDigit('4')">4</button>
+      <button class="key" onclick="enterDigit('5')">5</button>
+      <button class="key" onclick="enterDigit('6')">6</button>
+      <button class="key" onclick="enterDigit('7')">7</button>
+      <button class="key" onclick="enterDigit('8')">8</button>
+      <button class="key" onclick="enterDigit('9')">9</button>
+      <button class="key" onclick="clearInput()">⌫</button>
+      <button class="key" onclick="enterDigit('0')">0</button>
+      <button class="key" onclick="clearInput()">↺</button>
+    </div>
+
+    <p class="hint">Cuando todo comenzó. ♡</p>
+
+  </div>
+
+<!-- SEGUNDA PANTALLA DE CONTRASEÑA -->
+
+  <div id="anniversaryScreen" class="screen password-screen">
+
+    <div class="moon">☾</div>
+
+    <h2>Una última pequeña llave.</h2>
+
+    <p class="subtitle">
+      Vaya, vaya... Parece que mi caballero recuerda nuestra historia.
+      Ahora sí, descubra lo que he preparado para usted.
+    </p>
+
+    <div class="input-display" id="anniversaryInputDisplay">••••</div>
+
+    <div class="keypad">
+      <button class="key" onclick="enterAnniversaryDigit('1')">1</button>
+      <button class="key" onclick="enterAnniversaryDigit('2')">2</button>
+      <button class="key" onclick="enterAnniversaryDigit('3')">3</button>
+      <button class="key" onclick="enterAnniversaryDigit('4')">4</button>
+      <button class="key" onclick="enterAnniversaryDigit('5')">5</button>
+      <button class="key" onclick="enterAnniversaryDigit('6')">6</button>
+      <button class="key" onclick="enterAnniversaryDigit('7')">7</button>
+      <button class="key" onclick="enterAnniversaryDigit('8')">8</button>
+      <button class="key" onclick="enterAnniversaryDigit('9')">9</button>
+      <button class="key" onclick="clearAnniversaryInput()">⌫</button>
+      <button class="key" onclick="enterAnniversaryDigit('0')">0</button>
+      <button class="key" onclick="clearAnniversaryInput()">↺</button>
+    </div>
+
+    <p class="hint">Una fecha que nos pertenece. ♡</p>
+
+  </div>
+
+
+  <!-- CARTA -->
+
+  <div id="notepadScreen" class="screen">
+
+    <div class="notepad">
+
+      <h3>✦ Un día para celebrar su existencia ✦</h3>
+
+      <h4>Para el hombre que merece el universo, aunque yo solo pueda ofrecerle mi corazón, cuerpo y alma.</h4>
+
+      <div class="ornament">☾ ✧ ♡ ✧ ☽</div>
+
+      <p>
+        Feliz cumpleaños, amore mio.
+      </p>
+
+      <p>
+        Quiero que sepa que es el hombre más maravilloso que he tenido la fortuna de conocer. Jamás había conocido a alguien con tanta cultura, inteligencia y una manera tan particular de comprender el mundo. Usted es de esas personas difíciles de encontrar en la vida, una auténtica aguja en un pajar, y me siento inmensamente afortunado de que nuestros caminos hayan coincidido.
+      </p>
+
+      <p>
+        Estoy orgulloso del hombre que es, de todo lo que ha conseguido y de aquello en lo que continúa convirtiéndose. Y quiero que tenga presente que siempre voy a estar aquí para apoyarlo, sin importar la distancia. Quisiera tener el privilegio de verlo alcanzar sus mayores victorias, pero también acompañarlo en sus derrotas, recordándole que estas últimas no disminuyen ni un poquito todo lo que vale.
+      </p>
+
+      <p>
+        Lo amo por quien es, por su esencia, por esa mente tan extraordinaria y por todas esas pequeñas cosas que lo hacen ser usted. Espero que nunca dude de su capacidad para conseguir aquello que se proponga. Si algún día quisiera alcanzar la luna, desearía que jamás le faltara la determinación para intentarlo, porque estoy convencido de que es capaz de llegar muchísimo más lejos de lo que imagina.
+      </p>
+
+      <p>
+        Hoy celebro su vida, su existencia y la dicha de poder compartir un pedacito de ella con usted. Deseo que este nuevo año le traiga motivos para sonreír, sueños por cumplir y muchísimas razones para sentirse orgulloso de sí mismo.
+      </p>
+
+      <p>
+        Feliz vida, mi amado Isaac. Siempre voy a estar alentándolo, desde la primera fila o desde cualquier rincón del mundo.
+      </p>
+
+      <div class="ornament">✧ ♡ ✧</div>
+
+   <div class="signature">
+        Con todo mi torpe amor, Damián.
+      </div>
+
+      <div class="ornament">☾ ✧ ♡ ✧ ☽</div>
+
+      <div style="text-align: center; margin-top: 25px;">
+        <p style="font-style: italic; color: #8b795f;">
+          Pero... tengo algo más que quisiera mostrarle.
+        </p>
+
+        <button
+          onclick="openAnniversaryScreen()"
+          style="
+            background: #273a59;
+            color: #f9f1e4;
+            border: 1px solid #b49a6b;
+            border-radius: 25px;
+            padding: 13px 24px;
+            font-family: Georgia, serif;
+            font-size: 14px;
+            cursor: pointer;
+          "
+        >
+          Descubrir otra sorpresa ♡
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- UNIVERSO DE LOS REGALOS -->
+<div id="universeScreen" class="screen universe-screen">
+
+  <!-- NUESTRO PRÍNCIPE -->
+  <img
+    src="Dam.png"
+    alt="Damián, príncipe de este pequeño universo"
+    class="prince-avatar"
+  >
+
+  <!-- CUADRO DE DIÁLOGO -->
+  <div class="dialogue-panel">
+
+    <div class="dialogue-name">
+     Su torpe príncipe, Damián
+    </div>
+
+    <p id="princeDialogue">
+      ¡Mi amado cavaliere!
+      Su presencia me llena de dicha.
+    He preparado tres pequeños tesoros para usted. ♡
+    </p>
+
+    <button
+      class="continue-button"
+      onclick="continueDialogue()"
+    >
+      Continuar ❯
+    </button>
+
+  </div>
+
+  <!-- LOS TRES REGALOS -->
+
+<div class="gift-container">
+
+  <button class="gift-box" onclick="openGift('promise')">
+    <span class="gift-icon">🎁</span>
+    <span class="gift-name">Una pequeña promesa</span>
+  </button>
+
+  <button class="gift-box" onclick="openGift('song')">
+    <span class="gift-icon">🎶</span>
+    <span class="gift-name">Una melodía para usted</span>
+  </button>
+
+  <button class="gift-box" onclick="openGift('secret')">
+    <span class="gift-icon">💌</span>
+    <span class="gift-name">Un secreto bajo la cinta</span>
+  </button>
+
+</div>
+</div>
+
+<!-- REGALO 1: LOS CUPONES -->
+
+<div id="promiseGift" class="screen gift-detail-screen">
+
+  <div class="gift-content">
+    <div class="moon">☾</div>
+    <h2>Una pequeña promesa</h2>
+
+    <p>
+      Porque hay cosas que quisiera regalarle
+      incluso cuando la distancia nos separa.
+    </p>
+
+    <img
+      src="cupon.png"
+      alt="No será una colección, pero es un detalle eterno."
+      class="gift-image"
+    >
+
+    <button class="continue-button" onclick="returnToUniverse()">
+      Volver a la habitación ♡
+    </button>
+  </div>
+
+</div>
+
+
+<!-- REGALO 2: LA CANCIÓN -->
+
+<div id="songGift" class="screen gift-detail-screen">
+
+  <div class="gift-content">
+    <div class="moon">☾</div>
+    <h2>Una melodía para usted</h2>
+
+    <p>
+      Hay canciones que parecen guardar palabras
+      que a veces no sabemos expresar.
+    </p>
+
+    <p>
+      Esta es una de ellas. Espero que, al escucharla,
+      pueda sentir un poquito de todo lo que le quiero.
+    </p>
+
+    <audio id="flowersMusic" controls>
+      <source src="flowers.mp3" type="audio/mpeg">
+    </audio>
+
+    <p class="song-dedication">
+      Flowers Need Rain ♡
+    </p>
+
+    <button class="continue-button" onclick="returnToUniverse()">
+      Volver a la habitación ♡
+    </button>
+  </div>
+
+</div>
+
+
+<!-- REGALO 3: LA CARTA ANTIGUA -->
+
+<div id="secretGift" class="screen gift-detail-screen secret-letter-screen">
+
+  <div class="letter-book">
+
+    <!-- PÁGINA 1 -->
+    <div class="letter-page active" id="letterPage1">
+
+      <span class="ink-stain one"></span>
+      <span class="ink-stain two"></span>
+
+      <div class="letter-ornament">✦ ☾ ✦</div>
+
+      <h2>I. El encuentro</h2>
+
+      <p class="letter-greeting">
+        Para usted, mi querido caballero.
+      </p>
+
+      <p>
+        Mi amado Isaac:
+      </p>
+
+      <p>
+        A veces me detengo a pensar en lo curioso que resulta
+        el modo en que algunas personas llegan a nuestra vida.
+        Sin grandes anuncios, sin que uno pueda imaginar
+        todo lo que está por comenzar. A veces... con un solo click.
+      </p>
+
+      <p>
+        Lo nuestro empezó de una manera que jamás habría
+        podido anticipar. Éramos dos personas que, entre
+        tantos caminos posibles, coincidieron en uno.
+        Y qué fortuna la mía que aquel camino me condujera
+        hasta usted.
+      </p>
+
+      <p>
+        Nunca imaginé que una conversación pudiera convertirse
+        en un recuerdo tan querido, ni que alguien a quien
+        todavía no conocía pudiera llegar a ocupar un lugar
+        tan especial en mis pensamientos.
+      </p>
+
+      <div class="letter-seal">♡</div>
+
+    </div>
+
+    <!-- PÁGINA 2 -->
+    <div class="letter-page" id="letterPage2">
+
+      <span class="ink-stain one"></span>
+      <span class="ink-stain two"></span>
+
+      <div class="letter-ornament">✦ ❀ ✦</div>
+
+      <h2>II. Todo lo que amo de usted</h2>
+
+      <p>
+        Hay tantas cosas que quisiera decirle, y aun así
+        sospecho que las palabras siempre se quedarán
+        un poquito cortas.
+      </p>
+
+      <p>
+        Amo conocer su manera de pensar, sus ocurrencias,
+        sus pequeños gestos y esa esencia suya que no
+        podría confundir con la de nadie más.
+      </p>
+
+      <p>
+        No lo quiero únicamente por sus días buenos,
+        por sus sonrisas o por aquellos momentos en los
+        que todo parece estar en su sitio. También quiero
+        conocerlo en sus días difíciles, cuando el cansancio
+        pesa y las palabras no llegan con facilidad.
+      </p>
+
+      <p>
+        No necesito que sea perfecto, amore. No espero
+        que tenga siempre una respuesta ni que deba
+        mostrarse fuerte a cada instante. Me basta con
+        que pueda ser usted, con todo lo que eso significa.
+      </p>
+
+      <div class="letter-seal">D ♡</div>
+
+    </div>
+
+    <!-- PÁGINA 3 -->
+    <div class="letter-page" id="letterPage3">
+
+      <span class="ink-stain one"></span>
+      <span class="ink-stain two"></span>
+
+      <div class="letter-ornament">✦ ☽ ✦</div>
+
+      <h2>III. Los días que todavía nos esperan</h2>
+
+      <p>
+        Me gusta imaginar todas esas pequeñas cosas que
+        todavía podríamos compartir: conversaciones que
+        se alargan sin darnos cuenta, canciones que terminan
+        teniendo un significado especial y recuerdos que,
+        con el tiempo, nos harán sonreír.
+      </p>
+
+      <p>
+        Quisiera acompañarlo en sus victorias, celebrar
+        cada paso que consiga dar y recordarle lo capaz
+        que es cuando usted mismo llegue a olvidarlo
+        En sus derrotas donde solo necesita un poco de paz.
+      </p>
+
+      <p>
+        También quisiera estar presente en los días
+        tranquilos, en los que no haga falta una ocasión
+        extraordinaria para sentirnos afortunados.
+        Porque incluso la cotidianidad puede volverse
+        preciosa cuando se comparte con alguien querido.
+      </p>
+
+      <p>
+        No puedo prometerle que todos los días serán
+        sencillos, pero sí puedo decirle que deseo seguir
+        construyendo momentos bonitos a su lado.
+      </p>
+
+      <div class="letter-seal">☾</div>
+
+    </div>
+
+    <!-- PÁGINA 4 -->
+    <div class="letter-page" id="letterPage4">
+
+      <span class="ink-stain one"></span>
+      <span class="ink-stain two"></span>
+
+      <div class="letter-ornament">✦ ♡ ✦</div>
+
+      <h2>IV. Una última promesa</h2>
+
+      <p>
+        Si pudiera volver atrás y encontrarme con aquel
+        instante en el que nuestros caminos se cruzaron,
+        elegiría acercarme a usted una vez más. A pesar del temor
+        y pánico incial por coincidir con un joven tan apuesto.
+      </p>
+
+      <p>
+        Entre millones de personas, de lugares y de
+        posibilidades, volvería a sentir curiosidad por
+        conocerlo. Volvería a descubrirlo poco a poco
+        y a guardar con cariño cada parte de nuestra historia.
+      </p>
+
+      <p>
+        Gracias por existir, mio dolce cavaliere.
+        Gracias por permitirme conocerlo, quererlo y
+        formar parte, aunque sea de una pequeña porción,
+        de su historia.
+      </p>
+
+      <p>
+        Si alguna vez duda de lo mucho que significa
+        para mí, vuelva a estas palabras. Fueron escritas
+        para recordarle algo que quisiera que jamás olvidara:
+        entre todas las cosas bonitas que la vida ha puesto
+        en mi camino, usted es una de las que más atesoro.
+      </p>
+
+      <p>
+        Con todo mi amor, hoy y en los días que todavía
+        nos esperan.
+      </p>
+
+      <p class="letter-signature">
+        Su Damián. ♡
+      </p>
+
+      <div class="letter-seal">D. A. ♡</div>
+
+    </div>
+
+    <!-- NAVEGACIÓN ENTRE PÁGINAS -->
+
+    <div class="letter-navigation">
+
+      <button id="previousLetter"
+              onclick="changeLetterPage(-1)"
+              style="visibility: hidden;">
+        ← Página anterior
+      </button>
+
+      <span class="letter-page-number" id="letterPageNumber">
+        1 / 4
+      </span>
+
+      <button id="nextLetter"
+              onclick="changeLetterPage(1)">
+        Continuar leyendo →
+      </button>
+
+    </div>
+
+    <button onclick="returnToUniverse()"
+            style="margin-top: 18px;">
+      Volver a la habitación
+    </button>
+
+  </div>
+
+</div>
+
+<!-- AVISO: ÚLTIMA SORPRESA -->
+
+<div id="finalPrompt" class="final-prompt">
+  <div class="final-prompt-box">
+    <h2>¿Va a irse?</h2>
+    <p>Pero si las sorpresas aún no terminan...</p>
+    <button onclick="openSecretGarden()">
+      Acompáñeme a descubrir la última de ellas ♡
+    </button>
+  </div>
+  </div>
+
+
+<!-- ESCENA FINAL: JARDÍN SECRETO -->
+
+<div id="secretGarden" class="secret-garden">
+  <div class="garden-dialogue">
+
+
+    <p id="gardenDialogue"></p>
+
+    <button id="gardenNext" onclick="advanceGardenDialogue()">
+      Continuar →
+    </button>
+
+    <div id="gardenFinalActions" style="display:none;">
+      <button onclick="stayWithPrince()">
+        Quédese a mi lado... un poco más ♡
+      </button>
+    </div>
+
+    <div id="gardenHeart" style="display:none;">
+      ♡
+    </div>
+   </div>
+  </div>
+
+
+  <script>
+
+    const correctPassword = '1912';
+
+    const anniversaryPassword = '2308';
+    let anniversaryInput = '';
+    let input = '';
+
+    function enterDigit(digit) {
+
+      if (input.length < 4) {
+        input += digit;
+      }
+
+      const display = document.getElementById('inputDisplay');
+
+      display.textContent = input.padEnd(4, '•');
+
+      if (input.length === 4) {
+
+        if (input === correctPassword) {
+
+          document.getElementById('passwordScreen')
+            .classList.remove('active');
+
+          document.getElementById('notepadScreen')
+            .classList.add('active');
+
+          createStars();
+
+         const birthday = document.getElementById('birthdayMusic');
+
+birthday.play().catch(error => {
+  console.log('No se pudo reproducir la melodía:', error);
+});
+        
+
+        } else {
+
+          alert('Esa no es la llave correcta. Inténtelo nuevamente, mio uomo bello. ♡');
+
+          input = '';
+          display.textContent = '••••';
+
+        }
+    
+      }
+    
+    }
+
+    // FUNCIÓN PARA CREAR LAS ESTRELLAS
+
+  function createStars() {
+
+    const container = document.getElementById('stars');
+
+    for (let i = 0; i < 30; i++) {
+
+      const star = document.createElement('span');
+
+      star.className = 'star';
+      star.textContent = '✦';
+
+      star.style.left = Math.random() * 100 + '%';
+      star.style.fontSize = (8 + Math.random() * 12) + 'px';
+      star.style.animationDuration = (5 + Math.random() * 7) + 's';
+      star.style.animationDelay = (Math.random() * 4) + 's';
+
+      container.appendChild(star);
+    }
+  }
+
+    function clearInput() {
+      input = '';
+      document.getElementById('inputDisplay').textContent = '••••';
+    }
+
+    function openAnniversaryScreen() {
+  document.getElementById('notepadScreen').classList.remove('active');
+  document.getElementById('anniversaryScreen').classList.add('active');
+
+  anniversaryInput = '';
+  document.getElementById('anniversaryInputDisplay').textContent = '••••';
+}
+
+    function enterAnniversaryDigit(digit) {
+  if (anniversaryInput.length < 4) {
+    anniversaryInput += digit;
+  }
+
+  const display = document.getElementById('anniversaryInputDisplay');
+  display.textContent = anniversaryInput.padEnd(4, '•');
+
+  if (anniversaryInput.length === 4) {
+    if (anniversaryInput === anniversaryPassword) {
+      document.getElementById('anniversaryScreen').classList.remove('active');
+      document.getElementById('universeScreen').classList.add('active');
+    } else {
+      alert('Casi, amato mio. Inténtelo una vez más. ♡');
+      anniversaryInput = '';
+      display.textContent = '••••';
+    }
+  }
+}
+
+function clearAnniversaryInput() {
+  anniversaryInput = '';
+  document.getElementById('anniversaryInputDisplay').textContent = '••••';
+}
+
+const princeLines = [
+  "¡Mi querido caballero!\nMe alegra que haya llegado.\nHe preparado tres pequeños tesoros para usted. ♡",
+  "Cada uno guarda algo que elegí pensando en usted.\nPuede descubrirlos en el orden que desee.",
+  "No tiene que apresurarse, mi amor.\nEsta pequeña habitación y todos sus secretos le pertenecen."
+];
+
+let dialogueIndex = 0;
+
+function continueDialogue() {
+  dialogueIndex++;
+
+  if (dialogueIndex >= princeLines.length) {
+    dialogueIndex = 0;
+  }
+
+  document.getElementById("princeDialogue").textContent =
+    princeLines[dialogueIndex];
+}
+
+// REGISTRO DE REGALOS ABIERTOS
+
+const openedGifts = new Set();
+
+function openGift(gift) {
+
+  document.getElementById('universeScreen')
+    .classList.remove('active');
+
+  const giftScreens = {
+    promise: 'promiseGift',
+    song: 'songGift',
+    secret: 'secretGift'
+  };
+
+  document.getElementById(giftScreens[gift])
+    .classList.add('active');
+
+  openedGifts.add(gift);
+}
+
+function returnToUniverse() {
+
+  document.querySelectorAll('.gift-detail-screen')
+    .forEach(screen => screen.classList.remove('active'));
+
+  document.getElementById('universeScreen')
+    .classList.add('active');
+
+  const music = document.getElementById('flowersMusic');
+
+  if (music && !music.paused) {
+    music.pause();
+    music.currentTime = 0;
+  }
+
+  if (openedGifts.size === 3) {
+    document.getElementById('finalPrompt')
+      .classList.add('active');
+  }
+}
+
+// ===== NAVEGACIÓN DE LA CARTA =====
+
+let currentLetterPage = 1;
+
+function changeLetterPage(direction) {
+
+  const totalPages = 4;
+
+  currentLetterPage += direction;
+
+  if (currentLetterPage < 1) {
+    currentLetterPage = 1;
+  }
+
+  if (currentLetterPage > totalPages) {
+    currentLetterPage = totalPages;
+  }
+
+  // Ocultar todas las páginas
+  document.querySelectorAll('.letter-page')
+    .forEach(page => page.classList.remove('active'));
+
+  // Mostrar la página correspondiente
+  document.getElementById('letterPage' + currentLetterPage)
+    .classList.add('active');
+
+  // Actualizar el número de página
+  document.getElementById('letterPageNumber')
+    .textContent = currentLetterPage + ' / ' + totalPages;
+
+  // Mostrar u ocultar el botón anterior
+  document.getElementById('previousLetter')
+    .style.visibility = currentLetterPage === 1
+      ? 'hidden'
+      : 'visible';
+
+  // Cambiar el texto del botón siguiente
+  document.getElementById('nextLetter')
+    .textContent = currentLetterPage === totalPages
+      ? 'Terminar lectura ♡'
+      : 'Continuar leyendo →';
+}
+
+
+/* ===== DIÁLOGOS DEL JARDÍN SECRETO ===== */
+
+const gardenLines = [
+
+  "...Aquí está, al fin. Me alegra que haya venido.",
+  "Tenía un último lugar que quería mostrarle. Es un pequeño rincón que preparé pensando en usted.",
+  "Espero que haya disfrutado cada uno de los pequeños regalos. Elegí cada detalle con mucho cariño.",
+  "Pero todavía quería decirle algo más, amor mío.",
+
+  "Mio dolce cavaliere, si pudiera pedir un deseo para este nuevo año de su vida, pediría que nunca le faltaran motivos para sonreír.",
+
+  "Y, si me lo permite, quisiera ser uno de ellos. ♡"
+
+];
+
+let gardenDialogueIndex = 0;
+
+
+/* Abrir el jardín */
+
+function openSecretGarden() {
+  document.getElementById('universeScreen')
+    .classList.remove('active');
+
+  document.getElementById('finalPrompt').style.display = 'none';
+  document.getElementById("secretGarden")
+    .classList.add("active");
+
+  gardenDialogueIndex = 0;
+
+  document.getElementById("gardenDialogue").textContent =
+    gardenLines[gardenDialogueIndex];
+
+  document.getElementById("gardenNext").style.display = "block";
+
+  document.getElementById("gardenFinalActions").style.display = "none";
+
+  document.getElementById("gardenHeart").style.display = "none";
+
+}
+
+
+/* Avanzar los diálogos */
+
+function advanceGardenDialogue() {
+
+  gardenDialogueIndex++;
+
+  if (gardenDialogueIndex < gardenLines.length) {
+
+    document.getElementById("gardenDialogue").textContent =
+      gardenLines[gardenDialogueIndex];
+
+  }
+
+  if (gardenDialogueIndex === gardenLines.length - 1) {
+
+    document.getElementById("gardenNext").style.display = "none";
+
+    document.getElementById("gardenFinalActions").style.display = "block";
+
+  }
+
+}
+
+
+/* Quedarse con el príncipe */
+
+function stayWithPrince() {
+
+  document.getElementById("gardenFinalActions").style.display = "none";
+
+  document.getElementById("gardenHeart").style.display = "block";
+
+}
+
+  </script>
+
+</body>
+</html
